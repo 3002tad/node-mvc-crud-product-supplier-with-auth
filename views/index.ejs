@@ -1,0 +1,37 @@
+<% layout('layout') -%>
+<div class="row">
+  <aside class="col-md-3 mb-4">
+    <div class="list-group">
+      <a class="list-group-item list-group-item-action active" href="/products">Tất cả nhà cung cấp</a>
+      <% suppliers.forEach(s => { %>
+        <a class="list-group-item list-group-item-action" href="/products?supplier=<%= s._id %>"><%= s.name %></a>
+      <% }) %>
+    </div>
+  </aside>
+  <section class="col-md-9">
+    <form class="d-flex mb-3" method="get" action="/products">
+      <input class="form-control me-2" type="search" name="q" placeholder="Tìm sản phẩm theo tên">
+      <button class="btn btn-primary" type="submit">Tìm</button>
+    </form>
+
+    <h5 class="mb-3">Sản phẩm mới</h5>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead><tr><th>Tên</th><th>Giá</th><th>Số lượng</th><th>Nhà cung cấp</th></tr></thead>
+        <tbody>
+          <% products.forEach(p => { %>
+            <tr>
+              <td><%= p.name %></td>
+              <td><%= p.price.toLocaleString('vi-VN') %></td>
+              <td><%= p.quantity %></td>
+              <td><%= p.supplierId ? p.supplierId.name : '' %></td>
+            </tr>
+          <% }) %>
+          <% if (products.length === 0) { %>
+            <tr><td colspan="4" class="text-center text-muted">Chưa có sản phẩm</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

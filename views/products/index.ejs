@@ -1,0 +1,53 @@
+<% layout('layout') -%>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Sản phẩm</h3>
+  <% if (session && session.userId) { %>
+    <a class="btn btn-success" href="/products/create">+ Thêm</a>
+  <% } %>
+</div>
+
+<form class="row g-2 mb-3" method="get" action="/products">
+  <div class="col-md-6">
+    <input class="form-control" name="q" value="<%= q %>" placeholder="Tìm theo tên sản phẩm">
+  </div>
+  <div class="col-md-4">
+    <select class="form-select" name="supplier">
+      <option value="">-- Tất cả nhà cung cấp --</option>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= (supplier==s._id.toString())?'selected':'' %>><%= s.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Lọc</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+  <thead><tr><th>Tên</th><th>Giá</th><th>Số lượng</th><th>Nhà cung cấp</th><th style="width:180px"></th></tr></thead>
+  <tbody>
+  <% products.forEach(p => { %>
+    <tr>
+      <td><%= p.name %></td>
+      <td><%= p.price.toLocaleString('vi-VN') %></td>
+      <td><%= p.quantity %></td>
+      <td><%= p.supplierId ? p.supplierId.name : '' %></td>
+      <td>
+        <% if (session && session.userId) { %>
+          <a class="btn btn-sm btn-primary" href="/products/<%= p._id %>/edit">Sửa</a>
+          <form class="d-inline" method="post" action="/products/<%= p._id %>?_method=DELETE">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Xóa sản phẩm này?')">Xóa</button>
+          </form>
+        <% } else { %>
+          <span class="text-muted">Đăng nhập để chỉnh sửa</span>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  <% if (products.length === 0) { %>
+    <tr><td colspan="5" class="text-center text-muted">Không có sản phẩm</td></tr>
+  <% } %>
+  </tbody>
+</table>
+</div>
